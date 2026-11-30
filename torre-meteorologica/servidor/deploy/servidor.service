@@ -1,0 +1,21 @@
+# Template de unit systemd -> /etc/systemd/system/servidor.service
+# Mudanças em relação ao unit que rodava no servidor antigo:
+#   - ExecStart usa o python do venv (o antigo usava /usr/bin/python3, fora do venv);
+#   - uvicorn escuta só em 127.0.0.1 (o Funnel/proxy só precisa de localhost; o antigo usava 0.0.0.0);
+#   - Description corrigida (o antigo dizia "Servidor UDP", resto de uma versão anterior).
+# Substitua SEU_USUARIO pelo usuário do servidor.
+[Unit]
+Description=API HTTP da estacao meteorologica (FastAPI + PostgreSQL)
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=SEU_USUARIO
+Environment=PYTHONUNBUFFERED=1
+WorkingDirectory=/home/SEU_USUARIO/servidor_meteorologia
+ExecStart=/home/SEU_USUARIO/servidor_meteorologia/venv/bin/python -m uvicorn api_meteorologia:app --host 127.0.0.1 --port 8080
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

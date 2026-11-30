@@ -1,0 +1,8 @@
+# Versões NÃO fixadas: o material de origem não registra as versões em produção.
+# No servidor atual, antes de desligá-lo, rode `pip freeze` no mesmo interpretador que o systemd usa
+# e substitua este arquivo pelas versões reais.
+fastapi
+uvicorn
+pydantic
+psycopg2-binary
+python-dotenv

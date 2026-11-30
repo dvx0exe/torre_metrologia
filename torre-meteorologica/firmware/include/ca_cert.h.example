@@ -1,0 +1,9 @@
+#pragma once
+// Copie para ca_cert.h e cole o certificado RAIZ (PEM) que assina o domínio do servidor.
+// No setup original era a ISRG Root X1 (Let's Encrypt), usada pelo domínio .ts.net do Tailscale Funnel.
+// Certificado raiz é público: pode ser versionado. Se mudar o domínio/CA do servidor, troque aqui.
+static const char ROOT_CA[] PROGMEM = R"CERT(
+-----BEGIN CERTIFICATE-----
+COLE_O_PEM_AQUI
+-----END CERTIFICATE-----
+)CERT";

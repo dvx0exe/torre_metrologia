@@ -1,0 +1,23 @@
+# Segredos (nunca commitar)
+.env
+secrets.h
+
+# Dumps e backups de banco (contêm dados). O schema versionado é a exceção abaixo.
+*.sql
+*.dump
+*.bak
+!banco/schema.sql
+
+# Histórico de shell e logs
+.bash_history
+*.log
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# PlatformIO
+.pio/
+.vscode/
